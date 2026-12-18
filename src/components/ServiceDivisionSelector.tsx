@@ -172,7 +172,7 @@ export const ServiceDivisionSelector: React.FC<ServiceDivisionSelectorProps> = (
             role="dialog"
             aria-modal="true"
             aria-labelledby={`expanded-division-title-${expandedDivision.id}`}
-            className="fixed inset-0 z-40 flex flex-col overflow-hidden"
+            className="fixed top-[65px] lg:top-[73px] inset-x-0 bottom-0 z-[35] flex flex-col overflow-hidden"
           >
             {/* Top sticky control bar */}
             <motion.header
@@ -184,7 +184,7 @@ export const ServiceDivisionSelector: React.FC<ServiceDivisionSelectorProps> = (
                 backgroundColor: activeTheme.bgHex,
                 borderColor: activeTheme.borderHex,
               }}
-              className="shrink-0 z-20 border-b pt-[env(safe-area-inset-top)]"
+              className="shrink-0 z-20 border-b"
             >
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
                 <div className="min-w-0 flex items-center gap-3">

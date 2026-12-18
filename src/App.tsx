@@ -8,6 +8,7 @@ import { Footer } from './components/Footer';
 import { QuoteButton } from './components/QuoteButton';
 import { QuotePanel, QuotePrefill } from './components/QuotePanel';
 import { ChatbotPanel } from './components/ChatbotPanel';
+import { ServicesOverlay } from './components/ServicesOverlay';
 import { ProjectModal } from './components/ProjectModal';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
@@ -28,6 +29,17 @@ export default function App() {
     routeFromPathname(window.location.pathname)
   );
   const [servicesInitialDivision, setServicesInitialDivision] = useState<DivisionId | null>(null);
+  const [servicesOverlay, setServicesOverlay] = useState<{
+    open: boolean;
+    activeDivision: DivisionId | null;
+    directDivisionEntry: boolean;
+    returnRoute: PageRoute;
+  }>({
+    open: false,
+    activeDivision: null,
+    directDivisionEntry: false,
+    returnRoute: 'home',
+  });
   const [quoteOpen, setQuoteOpen] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
   const [quotePrefill, setQuotePrefill] = useState<QuotePrefill | undefined>(undefined);
@@ -35,7 +47,14 @@ export default function App() {
 
   useEffect(() => {
     const handlePopState = () => {
-      setActiveRoute(routeFromPathname(window.location.pathname));
+      const next = routeFromPathname(window.location.pathname);
+      setServicesOverlay((prev) => ({
+        ...prev,
+        open: false,
+        activeDivision: null,
+        directDivisionEntry: false,
+      }));
+      setActiveRoute(next);
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
@@ -43,7 +62,35 @@ export default function App() {
 
   const handleNavigate = (route: PageRoute, divisionId?: DivisionId) => {
     setChatOpen(false);
-    setServicesInitialDivision(divisionId ?? null);
+    if (route === 'services') {
+      if (activeRoute === 'services') {
+        setServicesInitialDivision(divisionId ?? null);
+        if (window.location.pathname !== '/services') {
+          window.history.pushState({}, '', '/services');
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      setServicesOverlay((prev) => ({
+        open: true,
+        activeDivision: divisionId ?? null,
+        directDivisionEntry: Boolean(divisionId),
+        returnRoute: prev.open ? prev.returnRoute : activeRoute,
+      }));
+      if (window.location.pathname !== '/services') {
+        window.history.pushState({}, '', '/services');
+      }
+      return;
+    }
+
+    setServicesOverlay((prev) => ({
+      ...prev,
+      open: false,
+      activeDivision: null,
+      directDivisionEntry: false,
+    }));
+    setServicesInitialDivision(null);
     const targetNav = NAV_ITEMS.find((item) => item.id === route);
     const targetPath = targetNav ? targetNav.path : '/';
     if (window.location.pathname !== targetPath) {
@@ -52,6 +99,25 @@ export default function App() {
     setActiveRoute(route);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
+  const handleCloseServicesOverlay = () => {
+    const targetRoute = servicesOverlay.returnRoute;
+    const targetNav = NAV_ITEMS.find((item) => item.id === targetRoute);
+    const targetPath = targetNav ? targetNav.path : '/';
+    setServicesOverlay((prev) => ({
+      ...prev,
+      open: false,
+      activeDivision: null,
+      directDivisionEntry: false,
+    }));
+    if (window.location.pathname !== targetPath) {
+      window.history.pushState({}, '', targetPath);
+    }
+  };
+
+  const effectiveNavRoute: PageRoute = servicesOverlay.open ? 'services' : activeRoute;
+  const returnRouteLabel =
+    NAV_ITEMS.find((item) => item.id === servicesOverlay.returnRoute)?.label ?? 'Previous Page';
 
   const handleOpenQuote = (prefill?: QuotePrefill) => {
     setChatOpen(false);
@@ -70,7 +136,7 @@ export default function App() {
         </a>
 
         <Navbar
-          activeRoute={activeRoute}
+          activeRoute={effectiveNavRoute}
           onNavigate={(route) => handleNavigate(route)}
           onOpenQuote={() => handleOpenQuote()}
         />
@@ -124,6 +190,23 @@ export default function App() {
             isOpen={quoteOpen}
             prefill={quotePrefill}
             onClose={() => setQuoteOpen(false)}
+          />
+
+          <ServicesOverlay
+            isOpen={servicesOverlay.open}
+            activeDivision={servicesOverlay.activeDivision}
+            directDivisionEntry={servicesOverlay.directDivisionEntry}
+            returnRouteLabel={returnRouteLabel}
+            onSelectDivision={(divisionId) =>
+              setServicesOverlay((prev) => ({
+                ...prev,
+                activeDivision: divisionId,
+                directDivisionEntry: false,
+              }))
+            }
+            onClose={handleCloseServicesOverlay}
+            onNavigate={(route) => handleNavigate(route)}
+            onOpenQuote={handleOpenQuote}
           />
 
           <ProjectModal

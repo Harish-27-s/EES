@@ -2,5 +2,7 @@
   "name": "Emirates Engineering Services (EES)",
   "description": "Multi-division engineering services across swimming pool engineering, civil & subcontracting works, and pavement & external works in the UAE.",
   "requestFramePermissions": [],
-  "majorCapabilities": []
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

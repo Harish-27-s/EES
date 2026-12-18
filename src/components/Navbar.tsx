@@ -15,7 +15,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeRoute, onNavigate, onOpenQ
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-[#FFFFFF]/95 backdrop-blur-sm border-b border-[#DAD5CF]">
+      <header className="fixed top-0 inset-x-0 z-40 bg-[#FFFFFF]/95 backdrop-blur-sm border-b border-[#DAD5CF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 lg:h-[72px] flex items-center justify-between gap-4 lg:gap-8">
           {/* Zone 1: Brand wordmark */}
           <a
@@ -91,6 +91,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeRoute, onNavigate, onOpenQ
           </div>
         </div>
       </header>
+      <div className="h-[65px] lg:h-[73px] shrink-0" aria-hidden="true" />
 
       <MobileNavigation
         isOpen={mobileOpen}

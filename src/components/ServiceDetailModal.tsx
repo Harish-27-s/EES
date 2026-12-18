@@ -32,7 +32,7 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
     <AnimatePresence>
       {service && division && activeTheme && (
         <div
-          className={`fixed inset-0 ${zIndexClass} flex items-center justify-center p-0 sm:p-4 lg:p-6`}
+          className={`fixed top-[65px] lg:top-[73px] inset-x-0 bottom-0 ${zIndexClass} flex items-center justify-center p-0 sm:p-4 lg:p-6`}
         >
           {/* Soft restrained backdrop */}
           <motion.div
@@ -63,7 +63,7 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
             role="dialog"
             aria-modal="true"
             aria-labelledby={`service-detail-title-${layoutIdPrefix}${service.id}`}
-            className="relative z-10 w-full max-w-5xl h-full sm:h-auto sm:max-h-[92vh] border shadow-[0_24px_60px_rgba(32,37,43,0.22)] flex flex-col overflow-hidden"
+            className="relative z-10 w-full max-w-5xl h-full sm:h-auto sm:max-h-full border shadow-[0_24px_60px_rgba(32,37,43,0.22)] flex flex-col overflow-hidden"
           >
             {/* Header with Back button */}
             <div
@@ -71,7 +71,7 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
                 backgroundColor: activeTheme.surfaceHex,
                 borderColor: activeTheme.borderHex,
               }}
-              className="shrink-0 px-4 sm:px-6 py-3 border-b flex items-center justify-between gap-4 pt-[max(0.75rem,env(safe-area-inset-top))]"
+              className="shrink-0 px-4 sm:px-6 py-3 border-b flex items-center justify-between gap-4"
             >
               <button
                 type="button"
